@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navigation/Navigation";
+import Navbar from "@/components/commun/Navigation/Navigation";
+
+import { Providers } from "@/store/Provider";
+import SessionChecker from "@/components/commun/Navigation/Session/SessionChecker";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -14,20 +17,19 @@ export const metadata: Metadata = {
   description: "Simplificamos la manera de contratar y ofrecer servicios.",
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
-  params,
 }: {
   children: React.ReactNode;
-  params: { [key: string]: string };
 }) {
-  console.log("Parámetros de la ruta:", params);
-
   return (
     <html lang="es">
-      <body className={`${roboto.variable} relative pt-16`}>
-        <Navbar />
-        {children}
+      <body className={`${roboto.variable} relative`}>
+        <Providers>
+          {/* <SessionChecker /> */}
+          <Navbar />
+          {children}
+        </Providers>
       </body>
     </html>
   );

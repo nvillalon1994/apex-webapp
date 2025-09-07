@@ -10,7 +10,6 @@ import {
   FaCommentDots,
   FaTools,
 } from "react-icons/fa";
-import { Button } from "@/components/ui/button";
 
 export default function UserProfile() {
   const [activeTab, setActiveTab] = useState("perfil");
@@ -57,7 +56,7 @@ export default function UserProfile() {
                 <input type="email" className="border border-gray-300 rounded-lg px-3 py-2" placeholder="Correo electrónico" />
               </div>
             </div>
-            <Button className="bg-[#1a5070] text-white hover:opacity-90 mt-4">Guardar Cambios</Button>
+            <button className="bg-[#1a5070] text-white hover:opacity-90 mt-4">Guardar Cambios</button>
           </div>
         );
 
@@ -144,7 +143,7 @@ export default function UserProfile() {
                 <label className="text-sm font-medium mb-1">Precio</label>
                 <input className="border border-gray-300 rounded-lg px-3 py-2" placeholder="Precio por hora o servicio" />
               </div>
-              <Button className="bg-[#1a5070] text-white hover:opacity-90">Registrar Servicio</Button>
+              <button className="bg-[#1a5070] text-white hover:opacity-90">Registrar Servicio</button>
             </div>
           </div>
         );
@@ -154,10 +153,10 @@ export default function UserProfile() {
           <div className="p-6 bg-white rounded-xl shadow-sm border border-neutral-300">
             <h2 className="text-xl font-semibold mb-4">Ubicaciones</h2>
             <ul className="flex flex-col gap-3">
-              <li className="p-3 border border-gray-300 rounded-lg">Zona Norte <Button size="sm" className="ml-2 bg-[#1a5070] text-white">Editar</Button></li>
-              <li className="p-3 border border-gray-300 rounded-lg">Centro <Button size="sm" className="ml-2 bg-[#1a5070] text-white">Editar</Button></li>
+              <li className="p-3 border border-gray-300 rounded-lg">Zona Norte <button  className="ml-2 bg-[#1a5070] text-white">Editar</button></li>
+              <li className="p-3 border border-gray-300 rounded-lg">Centro <button  className="ml-2 bg-[#1a5070] text-white">Editar</button></li>
             </ul>
-            <Button className="mt-4 bg-[#1a5070] text-white">Agregar Ubicación</Button>
+            <button className="mt-4 bg-[#1a5070] text-white">Agregar Ubicación</button>
           </div>
         );
 
@@ -166,7 +165,7 @@ export default function UserProfile() {
           <div className="p-6 bg-white rounded-xl shadow-sm border border-neutral-300">
             <h2 className="text-xl font-semibold mb-4">Soporte</h2>
             <textarea className="w-full border border-gray-300 rounded-lg px-3 py-2" placeholder="Escribe tu consulta..." rows={4}></textarea>
-            <Button className="mt-4 bg-[#1a5070] text-white hover:opacity-90">Enviar</Button>
+            <button className="mt-4 bg-[#1a5070] text-white hover:opacity-90">Enviar</button>
           </div>
         );
 
@@ -175,7 +174,7 @@ export default function UserProfile() {
           <div className="p-6 bg-white rounded-xl shadow-sm border border-neutral-300">
             <h2 className="text-xl font-semibold mb-4">Dar Feedback</h2>
             <textarea className="w-full border border-gray-300 rounded-lg px-3 py-2" placeholder="Escribe tu feedback..." rows={4}></textarea>
-            <Button className="mt-4 bg-[#1a5070] text-white hover:opacity-90">Enviar Feedback</Button>
+            <button className="mt-4 bg-[#1a5070] text-white hover:opacity-90">Enviar Feedback</button>
           </div>
         );
 

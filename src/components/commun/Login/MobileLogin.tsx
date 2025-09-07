@@ -1,10 +1,10 @@
 "use client";
-import Loading from "@/components/General/Loading";
+import Loading from "@/components/commun/Loading";
 import Image from "next/image";
 import React, { useState } from "react";
-import ArrowLeft from "../icons/ArrowLeft";
+import ArrowLeft from "../../icons/ArrowLeft";
 
-function page() {
+function MobileLogin() {
   const [showInputPassword, setShowInputPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const continuar = () => {
@@ -109,4 +109,4 @@ function page() {
   );
 }
 
-export default page;
+export default MobileLogin;

@@ -2,39 +2,13 @@
 
 import Image from "next/image";
 import { FaStar } from "react-icons/fa";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import CarouselJobsDone from "@/components/General/CarouselJobsDone";
 
-const trabajosEjemplo = [
-  "/images/trabajo1.png",
-  "/images/trabajo2.png",
-  "/images/trabajo3.png",
-  "/images/trabajo4.png",
-];
 
-const calificacionesEjemplo = [
-  {
-    name: "Juan Pérez",
-    rating: 5,
-    comment: "Excelente trabajo, muy puntual y profesional.",
-  },
-  {
-    name: "María López",
-    rating: 4,
-    comment: "Muy buena atención, recomendable.",
-  },
-  { name: "Pedro Gómez", rating: 5, comment: "Super eficiente y amable." },
-];
+
 
 export default function PrestadorProfile() {
-  const [sliderIndex, setSliderIndex] = useState(0);
-
-  const prevSlide = () =>
-    setSliderIndex((i) => (i === 0 ? trabajosEjemplo.length - 1 : i - 1));
-  const nextSlide = () =>
-    setSliderIndex((i) => (i === trabajosEjemplo.length - 1 ? 0 : i + 1));
-
+  
   return (
     <div className="mx-auto pb-20 px-12 pt-8">
       {/* Header */}

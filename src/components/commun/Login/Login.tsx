@@ -1,10 +1,13 @@
 "use client";
-import Loading from "@/components/General/Loading";
+import Loading from "@/components/commun/Loading";
 import Image from "next/image";
-import React, { useState } from "react";
-import ArrowLeft from "../icons/ArrowLeft";
+import React, { useEffect, useState } from "react";
+import ArrowLeft from "../../icons/ArrowLeft";
 import { IoCloseSharp } from "react-icons/io5";
 import { useRouter } from "next/navigation";
+import { onAuthStateChanged } from "firebase/auth";
+import { auth } from "@/lib/firebase";
+import { loginWithGoogle } from "@/features/auth/authFirebase";
 
 type LoginProps = {
   isModal: boolean;
@@ -14,18 +17,20 @@ type LoginProps = {
 function Login({ isModal, onClose }: LoginProps) {
   const [showInputPassword, setShowInputPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const router = useRouter()
-  const continuar = () => {
+  const router = useRouter();
+  const login = () => {
     setLoading(true);
+    router.push("/");
     setTimeout(() => {
-      router.push("/")
       setLoading(false);
-      if (onClose) {
-        onClose();
-      }
     }, 500);
   };
-
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      console.log(currentUser);
+    });
+    return () => unsubscribe();
+  }, []);
   return (
     <div
       className={`flex items-center justify-center flex-col min-h-screen w-full gap-8 ${
@@ -73,10 +78,7 @@ function Login({ isModal, onClose }: LoginProps) {
                 name="password"
                 className="border border-neutral-400 px-4 py-2 rounded-xl w-full"
               />
-              <button
-                className="bg-blue-dark hover:bg-blue-dark/95 text-white border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer transition-all duration-300 text-center"
-                onClick={continuar}
-              >
+              <button className="bg-blue-dark hover:bg-blue-dark/95 text-white border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer transition-all duration-300 text-center">
                 Iniciar sesión
               </button>
               <span className="text-blue-mid text-sm cursor-pointer text-center">
@@ -109,13 +111,13 @@ function Login({ isModal, onClose }: LoginProps) {
                 <hr className="text-gray-mid/60 h-[0.2px] w-full" />
               </div>
 
-              <button className="text-gray-mid border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer hover:bg-gray-mid/10 hover:text-neutral-800 hover:border-neutral-500 transition-all duration-300"
-              onClick={continuar}
-              >
+              <button className="text-gray-mid border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer hover:bg-gray-mid/10 hover:text-neutral-800 hover:border-neutral-500 transition-all duration-300">
                 Continuar con Facebook
               </button>
-              <button className="text-gray-mid border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer hover:bg-gray-mid/10 hover:text-neutral-800 hover:border-neutral-500 transition-all duration-300"
-              onClick={continuar}>
+              <button
+                className="text-gray-mid border border-neutral-400 px-4 py-2 rounded-xl w-full cursor-pointer hover:bg-gray-mid/10 hover:text-neutral-800 hover:border-neutral-500 transition-all duration-300"
+                onClick={loginWithGoogle}
+              >
                 Continuar con Google
               </button>
 

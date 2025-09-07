@@ -1,9 +1,7 @@
 "use client";
 
 import { useSearchParams, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Input } from "@/components/ui/input";
+
 import {
   FaWrench,
   FaGuitar,
@@ -336,6 +334,7 @@ export default function ServicesPage() {
     cat.name.toLowerCase().includes(search.toLowerCase())
   );
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   const updateURL = (category?: string | null, min?: string, max?: string) => {
     const params = new URLSearchParams();
 
@@ -349,10 +348,10 @@ export default function ServicesPage() {
 
   useEffect(() => {
     updateURL(selectedCategory, minPrice, maxPrice);
-  }, [selectedCategory, minPrice, maxPrice]);
+  }, [selectedCategory, minPrice, maxPrice, updateURL]);
 
   return (
-    <div className="min-h-screen ">
+    <div className="min-h-screen py-16">
       <section className="py-16 px-6 ">
         <div className="container">
           <h1 className="text-4xl font-bold text-neutral-900 mb-4">
@@ -514,22 +513,20 @@ export default function ServicesPage() {
                           />
                         </div>
                         <div>
-                        <h3 className="text-lg font-semibold text-neutral-900">
-                          {provider.service}
-                        </h3>
-                        <p className="text-sm text-gray-600">
-                          {provider.name}, {provider.category}
-                        </p>
-
+                          <h3 className="text-lg font-semibold text-neutral-900">
+                            {provider.service}
+                          </h3>
+                          <p className="text-sm text-gray-600">
+                            {provider.name}, {provider.category}
+                          </p>
                         </div>
-                      
                       </div>
-                      <Badge
-                        variant="secondary"
+                      <div
                         style={{ backgroundColor: "#cf4f10", color: "white" }}
+                        className="bg-orange-apex px-2 py-1 rounded-lg text-sm"
                       >
                         Destacado
-                      </Badge>
+                      </div>
                     </div>
 
                     <div className="flex items-center gap-2 mb-4">
@@ -540,7 +537,9 @@ export default function ServicesPage() {
                       </span>
                     </div>
                     <div className="flex items-center gap-2 mb-4">
-                      <p className="text-sm font-medium">Cambio de caño y arreglos</p>
+                      <p className="text-sm font-medium">
+                        Cambio de caño y arreglos
+                      </p>
                     </div>
                     <div className="flex items-center gap-2 mb-2">
                       <FaMapMarkerAlt className="h-4 w-4 text-gray-600" />
@@ -554,13 +553,12 @@ export default function ServicesPage() {
                       >
                         {provider.price}
                       </span>
-                      <Button
-                        size="sm"
+                      <button
                         style={{ backgroundColor: "#1a5070" }}
-                        className="hover:opacity-90 text-white"
+                        className="hover:opacity-90 text-white px-2 py-1 rounded-lg"
                       >
-                        <Link href="/providers">Contratar</Link>
-                      </Button>
+                        <Link href="/providers">Ver perfil</Link>
+                      </button>
                     </div>
                   </div>
                 ))}
